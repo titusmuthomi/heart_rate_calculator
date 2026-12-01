@@ -208,7 +208,14 @@ class ZoneStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
+    final label = 'Training zones: ${[
+      for (final z in zones) 'zone ${z.index + 1} ${z.low} to ${z.high} bpm',
+    ].join(', ')}';
+    return Semantics(
+      label: label,
+      container: true,
+      child: ExcludeSemantics(
+        child: ClipRRect(
       key: const Key('zone-strip'),
       borderRadius: BorderRadius.circular(8),
       child: SizedBox(
@@ -232,6 +239,8 @@ class ZoneStrip extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    ),
       ),
     );
   }

@@ -108,4 +108,12 @@ void main() {
       ThemeMode.light,
     );
   });
+
+  testWidgets('zone strip has a semantic description', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpApp(tester);
+    expect(find.bySemanticsLabel(RegExp('Training zones: zone 1 95 to 114')),
+        findsOneWidget);
+    handle.dispose();
+  });
 }
